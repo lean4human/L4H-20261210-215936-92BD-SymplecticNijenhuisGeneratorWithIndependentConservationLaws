@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\geq 1$ and let $(M^{2n},\\omega)$ be a smooth real symplectic manifold, so $\\omega$ is a closed nondegenerate two-form. An operator is a smooth $(1,1)$-tensor field, acting linearly on each tangent space. For an operator $A$ and smooth vector fields $X,Y$, define the Nijenhuis and Haantjes torsions by",
+      "id": "symplectic-domain-and-smoothness",
+      "lean_fragment": "  ∀ (n : ℕ) (hn : 0 < n),\n  let Coord := Fin n ⊕ Fin n\n  let Space := Coord → ℝ\n  let Mat := Matrix Coord Coord ℝ\n  let matVec (A : Mat) (v : Space) : Space :=\n    fun i => (Finset.univ : Finset Coord).sum (fun j => A i j * v j)\n  let omega (u v : Space) : ℝ :=\n    (Finset.univ : Finset (Fin n)).sum (fun i =>\n      u (Sum.inl i) * v (Sum.inr i) - u (Sum.inr i) * v (Sum.inl i))\n  let compatible (A : Mat) : Prop :=\n    ∀ u v : Space, omega u (matVec A v) = omega (matVec A u) v\n  let smoothOn (U : Set Space) (g : Space → ℝ) : Prop :=\n    ∀ r : ℕ, ContDiffOn ℝ r g U\n  let smoothField (U : Set Space) (A : Space → Mat) : Prop :=\n    ∀ i j : Coord, smoothOn U (fun x => A x i j)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\geq 1$ and let $(M^{2n},\\omega)$ be a smooth real symplectic manifold, so $\\omega$ is a closed nondegenerate two-form. An operator is a smooth $(1,1)$-tensor field, acting linearly on each tangent space. For an operator $A$ and smooth vector fields $X,Y$, define the Nijenhuis and Haantjes torsions by\n\n$$\nN_A(X,Y)=A^2[X,Y]+[AX,AY]-A[AX,Y]-A[X,AY],\n$$",
+      "id": "nijenhuis-torsion",
+      "lean_fragment": "  let dField (U : Set Space) (A : Space → Mat) (p u : Space) : Mat :=\n    fun i j => fderivWithin ℝ (fun x => A x i j) U p u\n  let nijenhuis (U : Set Space) (A : Space → Mat) (p u v : Space) : Space :=\n    matVec (dField U A p (matVec (A p) u)) v -\n      matVec (dField U A p (matVec (A p) v)) u -\n      matVec (A p) (matVec (dField U A p u) v - matVec (dField U A p v) u)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nH_A(X,Y)=A^2N_A(X,Y)+N_A(AX,AY)-A N_A(AX,Y)-A N_A(X,AY).\n$$\n\nThe bracket denotes the Lie bracket of vector fields. Assume that the smooth operator $K$ has vanishing Haantjes torsion, meaning $H_K=0$, and satisfies the symplectic compatibility condition (50)",
+      "id": "haantjes-condition",
+      "lean_fragment": "  let haantjes (U : Set Space) (A : Space → Mat) (p u v : Space) : Space :=\n    matVec ((A p) ^ 2) (nijenhuis U A p u v) +\n      nijenhuis U A p (matVec (A p) u) (matVec (A p) v) -\n      matVec (A p) (nijenhuis U A p (matVec (A p) u) v) -\n      matVec (A p) (nijenhuis U A p u (matVec (A p) v))\n  ∀ (U : Set Space) (hU : IsOpen U)\n    (K : Space → Mat)\n    (hK : smoothField U K)\n    (hHaantjes : ∀ p ∈ U, ∀ u v : Space, haantjes U K p u v = 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The bracket denotes the Lie bracket of vector fields. Assume that the smooth operator $K$ has vanishing Haantjes torsion, meaning $H_K=0$, and satisfies the symplectic compatibility condition (50)\n\n$$\n\\omega(X,KY)=\\omega(KX,Y)\n$$\n\nfor all tangent vectors $X,Y$ at each point. On an open dense subset of the domain, the following $n$ endomorphisms are linearly independent over $\\mathbb R$.",
+      "id": "symplectic-compatibility",
+      "lean_fragment": "  let omega (u v : Space) : ℝ :=\n    (Finset.univ : Finset (Fin n)).sum (fun i =>\n      u (Sum.inl i) * v (Sum.inr i) - u (Sum.inr i) * v (Sum.inl i))\n  let compatible (A : Mat) : Prop :=\n    ∀ u v : Space, omega u (matVec A v) = omega (matVec A u) v",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all tangent vectors $X,Y$ at each point. On an open dense subset of the domain, the following $n$ endomorphisms are linearly independent over $\\mathbb R$.\n\n$$\n\\mathrm{Id},K,K^2,\\ldots,K^{n-1}.\n$$",
+      "id": "generic-powers",
+      "lean_fragment": "    (hCompatible : ∀ p ∈ U, compatible (K p))\n    (hPowers : genericOn U (fun p =>\n      LinearIndependent ℝ (fun i : Fin n => (K p) ^ i.val)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In addition, assume that on the common open domain there are smooth real functions $f=f_1,f_2,\\ldots,f_n$ whose differentials are pointwise linearly independent and obey (51)\n\n$$\ndf_i=(K^*)^{i-1}df,\\qquad 1\\leq i\\leq n,\n$$\n\nwhere $K^*$ acts on a covector $\\alpha$ by $(K^*\\alpha)(X)=\\alpha(KX)$. The functions in the chain Poisson-commute by compatibility.",
+      "id": "independent-conservation-chain",
+      "lean_fragment": "    (f : Fin n → Space → ℝ)\n    (hf : ∀ i : Fin n, smoothOn U (f i))\n    (hIndependent : ∀ p ∈ U,\n      LinearIndependent ℝ (fun i : Fin n => fderivWithin ℝ (f i) U p))\n    (hChain : ∀ p ∈ U, ∀ (i : Fin n) (v : Space),\n      fderivWithin ℝ (f i) U p v =\n        fderivWithin ℝ (f ⟨0, hn⟩) U p (matVec ((K p) ^ i.val) v)),",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Under the assumptions below, is there an open dense subset $G\\subseteq M$ such that each point $p\\in G$ has an open neighborhood $V$ and a smooth operator field $L:TV\\to TV$ such that\n\n$$\nN_L=0,\\qquad \\omega(X,LY)=\\omega(LX,Y)\n$$\n\nfor all tangent vectors $X,Y$ at every point of $V$, and such that $K|_V$ is a polynomial in $L$ with smooth position-dependent coefficients? Explicitly, there should be a finite integer $m\\geq 0$ and functions $a_0,\\ldots,a_m\\in C^\\infty(V,\\mathbb R)$ with",
+      "id": "generic-local-generator",
+      "lean_fragment": "    genericOn U (fun p =>\n      ∃ V : Set Space, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧\n        ∃ L : Space → Mat, smoothField V L ∧\n          (∀ q ∈ V, compatible (L q)) ∧\n          (∀ q ∈ V, ∀ u v : Space, nijenhuis V L q u v = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for all tangent vectors $X,Y$ at every point of $V$, and such that $K|_V$ is a polynomial in $L$ with smooth position-dependent coefficients? Explicitly, there should be a finite integer $m\\geq 0$ and functions $a_0,\\ldots,a_m\\in C^\\infty(V,\\mathbb R)$ with\n\n$$\nK|_V=\\sum_{j=0}^m a_j L^j.\n$$\n\nHere powers are pointwise compositions and zeroth powers are the identity. The polynomial and its coefficients may depend on the neighborhood. The open dense subset expresses the local generic meaning of “almost every point” in the source.",
+      "id": "smooth-polynomial-representation",
+      "lean_fragment": "          ∃ m : ℕ, ∃ a : Fin (m + 1) → Space → ℝ,\n            (∀ i : Fin (m + 1), smoothOn V (a i)) ∧\n            (∀ q ∈ V, K q =\n              (Finset.univ : Finset (Fin (m + 1))).sum (fun i => a i q • ((L q) ^ i.val))))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4203f7094c2336959354c3e0e3709cbbd1a63af0",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses the question on arbitrary open Darboux domains. It encodes the Haantjes and Nijenhuis torsions, the pointwise independent chain and its dual action, and the existence of local generators with smooth polynomial coefficients.",
+      "credit": "Alexey V. Bolsinov, Andrey Yu. Konyaev and Vladimir S. Matveev posed Problems 45 and 46. The survey credits Piergiulio Tempesta and Giorgio Tondo for the semisimple case and cites local generation for general linear regular Haantjes operators and examples of nonsemisimple algebras with a common conservation law as related work.",
+      "motivation": "The semisimple case admits a local symplectic Nijenhuis generator. The authors ask whether a common conservation law with a pointwise independent chain gives local generators at generic points, including the nonsemisimple case.",
+      "statement": "Under the assumptions below, is there an open dense subset $G\\subseteq M$ such that each point $p\\in G$ has an open neighborhood $V$ and a smooth operator field $L:TV\\to TV$ such that\n\n$$\nN_L=0,\\qquad \\omega(X,LY)=\\omega(LX,Y)\n$$\n\nfor all tangent vectors $X,Y$ at every point of $V$, and such that $K|_V$ is a polynomial in $L$ with smooth position-dependent coefficients? Explicitly, there should be a finite integer $m\\geq 0$ and functions $a_0,\\ldots,a_m\\in C^\\infty(V,\\mathbb R)$ with\n\n$$\nK|_V=\\sum_{j=0}^m a_j L^j.\n$$\n\nHere powers are pointwise compositions and zeroth powers are the identity. The polynomial and its coefficients may depend on the neighborhood. The open dense subset expresses the local generic meaning of “almost every point” in the source.",
+      "title": "Symplectic Nijenhuis generators for Haantjes operators with independent conservation laws"
+    },
+    "zh": {
+      "contribution": "Lean 目标在任意开 Darboux 坐标域上表述原问题，保留 Haantjes 挠率与 Nijenhuis 挠率、守恒律链的逐点微分独立性和对偶作用，以及具有光滑系数的局部多项式表示。",
+      "credit": "Alexey V. Bolsinov、Andrey Yu. Konyaev 与 Vladimir S. Matveev 提出第 45 和第 46 题。原文将半单情形归功于 Piergiulio Tempesta 与 Giorgio Tondo，并把一般线性群意义下正则 Haantjes 算子的局部生成结果及具有共同守恒律的非半单代数构造列为相关工作。",
+      "motivation": "半单情形已有局部辛相容的 Nijenhuis 生成元。作者进一步问，当共同守恒律生成的链具有逐点独立的微分时，能否在泛型点附近找到这种生成元，特别是在非半单情形。",
+      "statement": "在下列假设下，是否存在开稠密子集 $G\\subseteq M$，使得每一点 $p\\in G$ 都有开邻域 $V$ 及光滑算子场 $L:TV\\to TV$，使得\n\n$$\nN_L=0,\\qquad \\omega(X,LY)=\\omega(LX,Y)\n$$\n\n其中第二个等式对 $V$ 中每一点的任意切向量 $X,Y$ 成立，并且 $K|_V$ 可以表示为 $L$ 的多项式，系数允许随位置光滑变化？具体而言，要求存在有限整数 $m\\geq 0$ 以及函数 $a_0,\\ldots,a_m\\in C^\\infty(V,\\mathbb R)$，使得\n\n$$\nK|_V=\\sum_{j=0}^m a_j L^j.\n$$\n\n算子的幂取逐点复合，零次幂为恒等算子。多项式及其系数可以随邻域而异。这里用开稠密子集表达原文“几乎每一点”的局部泛型含义。",
+      "title": "具有独立守恒律链的 Haantjes 算子是否存在辛相容的 Nijenhuis 生成元"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-215936-92BD-SymplecticNijenhuisGeneratorWithIndependentConservationLaws",
+  "review_scope": {
+    "boundary_cases": "The target covers every positive half-dimension including one, where the power list is the identity and the chain has one member. The zero-dimensional case, if admitted by convention, has only the zero endomorphism and gives a trivial representation. The empty open domain is vacuous and constant polynomials are allowed.",
+    "correspondence": {
+      "conclusion": "On a relatively open dense set, each point has its own open neighborhood, smooth Nijenhuis generator compatible with the symplectic form, degree bound and smooth polynomial coefficients representing the given operator.",
+      "correspondence": "Darboux charts identify the form with the canonical pairwise alternating sum. Generic points are interpreted by open density, as supported by Definitions 2.2 and 2.3 and the transition between algebraically generic and almost every point in Section 7.",
+      "definitions": "Definition 2.1 specifies Nijenhuis torsion, equation (49) specifies Haantjes torsion, equation (50) specifies symplectic compatibility and equation (51) uses the dual operator on covectors.",
+      "hypotheses": "The target quantifies over a smooth, symplectically compatible Haantjes operator, generic independence of its first powers, and a smooth chain with independent differentials on the common open domain.",
+      "reviewer": "site-review-l4dp-AZsL3mv5KjzqvrnH47zChOWCdTGthwipAz2pks",
+      "scope": "This is the original separately numbered Problem 46 of Bolsinov, Konyaev and Matveev. It inherits Problem 45 and adds the independent chain. The target is the positive existence assertion whose proof or negation would settle the question.",
+      "source_statement": "Problem 46 in Section 7 of arXiv:2611.39065v1 asks for Problem 45 under the additional pointwise independent conservation-law chain of equation (51)."
+    },
+    "dependencies": "The formal target uses Mathlib definitions for the finite-dimensional coordinate space, matrices, smoothness, derivatives, closure and linear independence. The content argument uses Darboux local coordinates and tensoriality of the torsions.",
+    "domains": "The source is local on a real symplectic manifold. An arbitrary open Darboux domain encodes each chart, with smoothness and derivatives taken on the specified open set. The locally successful neighborhoods have open union and are dense when the chartwise conclusions hold.",
+    "nonvacuity": "For every positive half-dimension, take a constant operator that is scalar on each Darboux pair with a distinct real scalar for each pair. The coordinate sum and its scalar-power weighted sums yield the chain, with independence certified by the Vandermonde matrix.",
+    "preparer": "site-publication-4203f7094c2336959354c3e0e3709cbbd1a63af0",
+    "reviewer": "site-review-l4dp-AZsL3mv5KjzqvrnH47zChOWCdTGthwipAz2pks",
+    "source_sha256": "fc11f72fe5b25a9c23052d165f8bf45e248e9e21f93838987b7463ea88b45bb5",
+    "target_digest": "9fdaea76b3b1f399da082d89bed457c5acd02c2eb2be9941376ab62cddc84a56"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Alexey V. Bolsinov",
+      "Andrey Yu. Konyaev",
+      "Vladimir S. Matveev"
+    ],
+    "locator": "Section 7, Problem 46, p. 50, with Problem 45 and equations (49)–(51), pp. 48–49. Nijenhuis torsion: Definition 2.1, p. 5.",
+    "path": "README.md",
+    "prior_credit": "Problem 46 is posed by Bolsinov, Konyaev and Matveev. The paper records the positive semisimple case of Problem 45 from Tempesta and Tondo, reference [143], Propositions 37–38. Reference [43] provides a local generator result for gl-regular Haantjes operators, and reference [39] constructs non-semisimple cyclic Haantjes algebras with a common conservation law. The survey presents the general symplectic generator question with the independent chain as a research problem.",
+    "revision": "4203f7094c2336959354c3e0e3709cbbd1a63af0",
+    "sha256": "fc11f72fe5b25a9c23052d165f8bf45e248e9e21f93838987b7463ea88b45bb5"
+  },
+  "source_digest": "fc11f72fe5b25a9c23052d165f8bf45e248e9e21f93838987b7463ea88b45bb5",
+  "sources": {
+    "README.md": {
+      "sha256": "fc11f72fe5b25a9c23052d165f8bf45e248e9e21f93838987b7463ea88b45bb5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (hn : 0 < n),\n  let Coord := Fin n ⊕ Fin n\n  let Space := Coord → ℝ\n  let Mat := Matrix Coord Coord ℝ\n  let matVec (A : Mat) (v : Space) : Space :=\n    fun i => (Finset.univ : Finset Coord).sum (fun j => A i j * v j)\n  let omega (u v : Space) : ℝ :=\n    (Finset.univ : Finset (Fin n)).sum (fun i =>\n      u (Sum.inl i) * v (Sum.inr i) - u (Sum.inr i) * v (Sum.inl i))\n  let compatible (A : Mat) : Prop :=\n    ∀ u v : Space, omega u (matVec A v) = omega (matVec A u) v\n  let smoothOn (U : Set Space) (g : Space → ℝ) : Prop :=\n    ∀ r : ℕ, ContDiffOn ℝ r g U\n  let smoothField (U : Set Space) (A : Space → Mat) : Prop :=\n    ∀ i j : Coord, smoothOn U (fun x => A x i j)\n  let genericOn (U : Set Space) (P : Space → Prop) : Prop :=\n    ∃ S : Set Space, IsOpen S ∧ S ⊆ U ∧ U ⊆ closure S ∧\n      ∀ p ∈ S, P p\n  let dField (U : Set Space) (A : Space → Mat) (p u : Space) : Mat :=\n    fun i j => fderivWithin ℝ (fun x => A x i j) U p u\n  let nijenhuis (U : Set Space) (A : Space → Mat) (p u v : Space) : Space :=\n    matVec (dField U A p (matVec (A p) u)) v -\n      matVec (dField U A p (matVec (A p) v)) u -\n      matVec (A p) (matVec (dField U A p u) v - matVec (dField U A p v) u)\n  let haantjes (U : Set Space) (A : Space → Mat) (p u v : Space) : Space :=\n    matVec ((A p) ^ 2) (nijenhuis U A p u v) +\n      nijenhuis U A p (matVec (A p) u) (matVec (A p) v) -\n      matVec (A p) (nijenhuis U A p (matVec (A p) u) v) -\n      matVec (A p) (nijenhuis U A p u (matVec (A p) v))\n  ∀ (U : Set Space) (hU : IsOpen U)\n    (K : Space → Mat)\n    (hK : smoothField U K)\n    (hHaantjes : ∀ p ∈ U, ∀ u v : Space, haantjes U K p u v = 0)\n    (hCompatible : ∀ p ∈ U, compatible (K p))\n    (hPowers : genericOn U (fun p =>\n      LinearIndependent ℝ (fun i : Fin n => (K p) ^ i.val)))\n    (f : Fin n → Space → ℝ)\n    (hf : ∀ i : Fin n, smoothOn U (f i))\n    (hIndependent : ∀ p ∈ U,\n      LinearIndependent ℝ (fun i : Fin n => fderivWithin ℝ (f i) U p))\n    (hChain : ∀ p ∈ U, ∀ (i : Fin n) (v : Space),\n      fderivWithin ℝ (f i) U p v =\n        fderivWithin ℝ (f ⟨0, hn⟩) U p (matVec ((K p) ^ i.val) v)),\n    genericOn U (fun p =>\n      ∃ V : Set Space, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧\n        ∃ L : Space → Mat, smoothField V L ∧\n          (∀ q ∈ V, compatible (L q)) ∧\n          (∀ q ∈ V, ∀ u v : Space, nijenhuis V L q u v = 0) ∧\n          ∃ m : ℕ, ∃ a : Fin (m + 1) → Space → ℝ,\n            (∀ i : Fin (m + 1), smoothOn V (a i)) ∧\n            (∀ q ∈ V, K q =\n              (Finset.univ : Finset (Fin (m + 1))).sum (fun i => a i q • ((L q) ^ i.val))))\n",
+    "state": "preparing",
+    "target_digest": "9fdaea76b3b1f399da082d89bed457c5acd02c2eb2be9941376ab62cddc84a56"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Half-dimension one has a single Darboux pair. If the zero-dimensional convention is included, the only endomorphism is zero and gives the requested representation trivially.",
+      "clause": "symplectic-domain-and-smoothness",
+      "conclusion": "The ambient choice of coordinates preserves local existence. Chartwise existence yields density by testing each nonempty open set in a chart.",
+      "definitions": "Two copies of the finite index give position and momentum coordinates. The alternating pair sum is the standard Darboux form. Matrices encode tangent endomorphisms.",
+      "dependencies": "The equivalence uses Darboux charts and equivalence between componentwise and finite-dimensional smoothness.",
+      "hypotheses": "The ambient symplectic manifold is smooth and the operator is smooth on the open domain. The main binders use IsOpen U and smoothField U K.",
+      "nonvacuity": "Every positive half-dimension has a standard real Darboux space, and every point has a nonempty open coordinate neighborhood.",
+      "quantifiers": "Every positive half-dimension is quantified and the domain is any open set of real Darboux coordinates. Field smoothness ranges over all natural derivative orders and matrix entries.",
+      "scope_and_credit": "The domain comes from the opening of Problem 45 inherited by Problem 46. Coordinate smoothness presents the survey authors’ smooth geometric setting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At a point in a nonempty open domain both tangent arguments can be arbitrary. The empty domain imposes no evaluations.",
+      "clause": "nijenhuis-torsion",
+      "conclusion": "Vanishing of the tensor on each pair of tangent vectors is equivalent to vanishing on smooth vector fields and is required of the local generator.",
+      "definitions": "On constant extensions of two vectors, the brackets in Definition 2.1 reduce to the two directional matrix derivatives and minus the operator times their antisymmetrization.",
+      "dependencies": "Tensoriality allows constant coordinate extensions, and expansion of the Lie bracket gives the source signs and the derivative formula.",
+      "hypotheses": "The fields are smooth on open domains, so derivatives within a domain are the usual local derivatives at its evaluation points.",
+      "nonvacuity": "Constant matrices have zero directional derivatives, giving examples of the Nijenhuis condition in every admissible dimension.",
+      "quantifiers": "The coordinate expression is evaluated on all pairs of tangent vectors at every point of the open domain where the torsion is required.",
+      "scope_and_credit": "This implements Definition 2.1. The Nijenhuis condition for the generator comes from Problem 45 and is inherited by Problem 46.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero and repeated tangent arguments are included in the universal condition. The empty domain gives a vacuous condition.",
+      "clause": "haantjes-condition",
+      "conclusion": "The hypothesis gives the Haantjes condition for the input field. The generator is separately required to have zero Nijenhuis torsion.",
+      "definitions": "The four terms use the squared operator on Nijenhuis torsion, torsion on both transformed inputs, and the two subtracted operator images of mixed-input torsions.",
+      "dependencies": "Equation (49) composes the torsion of Definition 2.1 with the same pointwise matrix on inputs or output.",
+      "hypotheses": "The given operator is smooth and satisfies equation (49) with vanishing torsion at every point of the domain.",
+      "nonvacuity": "A constant operator scalar on each Darboux pair has zero Nijenhuis and Haantjes torsions and can have independent first powers.",
+      "quantifiers": "The Haantjes torsion vanishes at all points of the input domain and on every pair of tangent vectors there.",
+      "scope_and_credit": "Section 7 uses the classical torsion condition from equation (49). The survey also discusses Magri’s distinct definition as context.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In half-dimension one a scalar on the single Darboux pair satisfies the same identity. In higher dimensions each pair contributes an alternating term.",
+      "clause": "symplectic-compatibility",
+      "conclusion": "The chosen generator L satisfies the same compatibility identity at every point of its open neighborhood.",
+      "definitions": "The form is evaluated after acting on the second vector on the left and on the first vector on the right, matching equation (50).",
+      "dependencies": "The field acts by ordinary matrix-vector multiplication. The canonical Darboux form expresses both sides of the coordinate-invariant condition.",
+      "hypotheses": "Equation (50) is assumed for the field K at every point in the input domain by hCompatible.",
+      "nonvacuity": "Every constant operator acting as a scalar on each pair satisfies both sides of the identity on arbitrary vectors.",
+      "quantifiers": "Compatibility quantifies over every pair of tangent vectors. The target applies it at every point of the given or generated field’s respective domain.",
+      "scope_and_credit": "Equation (50) is inherited in both the premise for the given field and the conclusion for the local generator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "In half-dimension one the sole power is the identity of a two-dimensional space and is independent. The empty domain admits an empty witness.",
+      "clause": "generic-powers",
+      "conclusion": "The power hypothesis determines eligible inputs. The existence conclusion uses a separate open dense witness, and both witnesses can be intersected.",
+      "definitions": "The family includes the identity as zeroth power and pointwise compositions as positive powers. Independence is over the real scalars.",
+      "dependencies": "The generic predicate tests openness, subset inclusion and relative closure density. Relative openness in an open domain implies ambient openness.",
+      "hypotheses": "The inherited power assumption is explicit. The added chain also entails it pointwise by applying the first chain differential to a relation among the powers.",
+      "nonvacuity": "Choosing distinct scalars on Darboux pairs makes the first powers independent by the Vandermonde evaluation matrix.",
+      "quantifiers": "The powers are independent at every point of a relatively open dense subset. Their indices run from zero up to one less than the half-dimension.",
+      "scope_and_credit": "The generic reading follows from Definitions 2.2 and 2.3 and the use of almost every point in the paragraph preceding Problem 45.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first chain equation is the identity because the zeroth power acts trivially. In half-dimension one the sole differential must be nonzero.",
+      "clause": "independent-conservation-chain",
+      "conclusion": "Any witnessing chain permits the asserted local representation under the other hypotheses, so universal quantification over witnesses gives the source conditional.",
+      "definitions": "Index zero gives the source function. The dual power is represented by evaluating its differential on the corresponding matrix power applied to a tangent vector.",
+      "dependencies": "Precomposition with a matrix power implements the dual power on covectors. Compatibility and skew symmetry give the stated Poisson commutation.",
+      "hypotheses": "The functions are smooth and their differentials are real-linearly independent at every point. Chain equality is tested on every tangent vector.",
+      "nonvacuity": "For distinct pair scalars, summing position coordinates with weights given by successive powers of those scalars yields an independent chain.",
+      "quantifiers": "The source assumes a chain on a common open domain. The target quantifies over all witnessing families, with the two chain conditions at all domain points.",
+      "scope_and_credit": "Equation (51) and differential independence are the additional hypothesis of the authors’ Problem 46.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty domain admits the empty open dense set. On a nonempty domain density forces the witness to meet every nonempty open subset there.",
+      "clause": "generic-local-generator",
+      "conclusion": "The conclusion asserts the positive local existence asked in Problem 45 as inherited by Problem 46. It provides local generator and representation data.",
+      "definitions": "The generic predicate uses openness, inclusion and closure density. The local generator has zero Nijenhuis torsion and is compatible with the symplectic form.",
+      "dependencies": "Successful points are a union of admissible open neighborhoods. A Darboux chart transports those neighborhoods and both tensorial conditions.",
+      "hypotheses": "Every admissible choice of input data and chain is subject to the existence claim. The generator may vary between neighborhoods.",
+      "nonvacuity": "In the constant pair-scalar examples the input operator itself is an eligible generator on the whole domain and a linear polynomial suffices.",
+      "quantifiers": "There is an open dense subset, and for every point therein there are an open neighborhood contained in the domain and a smooth generator there.",
+      "scope_and_credit": "Section 7 uses almost every point for algebraically generic points in the preceding paragraph. The question inherits that local generic reading.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Degree bound zero yields a scalar multiple of the identity. Leading coefficients may vanish since the index bound specifies a finite representation.",
+      "clause": "smooth-polynomial-representation",
+      "conclusion": "The given operator is expressed as the polynomial in the generator. Zeroth power is the identity, and equality is pointwise equality of endomorphisms.",
+      "definitions": "The finite index has size one more than the degree bound. Each term is an ordinary matrix power scaled by its real coefficient at the point.",
+      "dependencies": "Finite matrix equality encodes equality of endomorphisms. The sum uses pointwise values of the input field restricted to the open neighborhood.",
+      "hypotheses": "All coefficients are smooth on the same neighborhood as the generator and may vary by position. Smoothness is a condition inside that neighborhood.",
+      "nonvacuity": "When the input constant operator serves as generator, the degree-one polynomial with coefficient one in its linear term gives the representation.",
+      "quantifiers": "Each neighborhood has a finite degree bound and a smooth coefficient function for each index. The equality holds at all its points.",
+      "scope_and_credit": "Problem 45 asks for a polynomial in the generator with position-dependent coefficients, described as smooth functional coefficients earlier in Section 7.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d2e27fdc7daab2a226dd1b2d11e4b3ff9ad0322f1f1668a0b81655376df97baf",
+  "repository": "lean4human/L4H-20261210-215936-92BD-SymplecticNijenhuisGeneratorWithIndependentConservationLaws",
+  "reviewer_operation": "site-review-l4dp-AZsL3mv5KjzqvrnH47zChOWCdTGthwipAz2pks",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The original Problem 46 inherits the full symplectic Haantjes premise and the local Nijenhuis polynomial conclusion of Problem 45. The target includes every inherited condition and the added independent differentials and dual chain equation on a common open domain. Equations (49), (50) and (51) and Definition 2.1 match the coordinate formulas. Both generic conditions use the open dense meaning supported by Section 7 and Definitions 2.2 and 2.3. The local Darboux presentation preserves these conditions. The semisimple result and the two related constructions provide background credit for the original question.",
+  "source_digest": "fc11f72fe5b25a9c23052d165f8bf45e248e9e21f93838987b7463ea88b45bb5",
+  "target_id": "proposition"
+}
