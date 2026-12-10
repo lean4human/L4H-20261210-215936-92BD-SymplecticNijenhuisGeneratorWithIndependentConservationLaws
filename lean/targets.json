@@ -14,12 +14,12 @@
       "kind": "open-question",
       "reading": {
         "en": {
-          "statement": "Under the assumptions below, is it true that for almost every point $p\\in M$ there is an open neighborhood $V$ of $p$ and a smooth operator field $L:TV\\to TV$ such that\n\n$$\nN_L=0,\\qquad \\omega(X,LY)=\\omega(LX,Y)\n$$\n\nfor all tangent vectors $X,Y$ at every point of $V$, and such that $K|_V$ is a polynomial in $L$ with smooth position-dependent coefficients? Explicitly, there should be a finite integer $m\\geq 0$ and functions $a_0,\\ldots,a_m\\in C^\\infty(V,\\mathbb R)$ with\n\n$$\nK|_V=\\sum_{j=0}^m a_j L^j.\n$$\n\nHere powers are pointwise compositions and zeroth powers are the identity. The polynomial and its coefficients may depend on the neighborhood. Almost everywhere refers to the null-set class of the symplectic volume.",
+          "statement": "Under the assumptions below, is there an open dense subset $G\\subseteq M$ such that each point $p\\in G$ has an open neighborhood $V$ and a smooth operator field $L:TV\\to TV$ such that\n\n$$\nN_L=0,\\qquad \\omega(X,LY)=\\omega(LX,Y)\n$$\n\nfor all tangent vectors $X,Y$ at every point of $V$, and such that $K|_V$ is a polynomial in $L$ with smooth position-dependent coefficients? Explicitly, there should be a finite integer $m\\geq 0$ and functions $a_0,\\ldots,a_m\\in C^\\infty(V,\\mathbb R)$ with\n\n$$\nK|_V=\\sum_{j=0}^m a_j L^j.\n$$\n\nHere powers are pointwise compositions and zeroth powers are the identity. The polynomial and its coefficients may depend on the neighborhood. The open dense subset expresses the local generic meaning of “almost every point” in the source.",
           "title": "Symplectic Nijenhuis generators for Haantjes operators with independent conservation laws",
           "value": "Determine whether the independence of a common conservation-law chain guarantees local generation by a symplectically compatible Nijenhuis operator, including the non-semisimple situation. This connects Haantjes geometry and symplectic integrability."
         },
         "zh": {
-          "statement": "在下列假设下，是否对 $M$ 中几乎每一点 $p$，都存在其开邻域 $V$ 及光滑算子场 $L:TV\\to TV$，使得\n\n$$\nN_L=0,\\qquad \\omega(X,LY)=\\omega(LX,Y)\n$$\n\n其中第二个等式对 $V$ 中每一点的任意切向量 $X,Y$ 成立，并且 $K|_V$ 可以表示为 $L$ 的多项式，系数允许随位置光滑变化？具体而言，要求存在有限整数 $m\\geq 0$ 以及函数 $a_0,\\ldots,a_m\\in C^\\infty(V,\\mathbb R)$，使得\n\n$$\nK|_V=\\sum_{j=0}^m a_j L^j.\n$$\n\n算子的幂取逐点复合，零次幂为恒等算子。多项式及其系数可以随邻域而异。几乎处处以辛体积的零测集为准。",
+          "statement": "在下列假设下，是否存在开稠密子集 $G\\subseteq M$，使得每一点 $p\\in G$ 都有开邻域 $V$ 及光滑算子场 $L:TV\\to TV$，使得\n\n$$\nN_L=0,\\qquad \\omega(X,LY)=\\omega(LX,Y)\n$$\n\n其中第二个等式对 $V$ 中每一点的任意切向量 $X,Y$ 成立，并且 $K|_V$ 可以表示为 $L$ 的多项式，系数允许随位置光滑变化？具体而言，要求存在有限整数 $m\\geq 0$ 以及函数 $a_0,\\ldots,a_m\\in C^\\infty(V,\\mathbb R)$，使得\n\n$$\nK|_V=\\sum_{j=0}^m a_j L^j.\n$$\n\n算子的幂取逐点复合，零次幂为恒等算子。多项式及其系数可以随邻域而异。这里用开稠密子集表达原文“几乎每一点”的局部泛型含义。",
           "title": "具有独立守恒律链的 Haantjes 算子是否存在辛相容的 Nijenhuis 生成元",
           "value": "研究共同守恒律链的独立性是否保证 Haantjes 算子可以由与辛形式相容的 Nijenhuis 算子局部生成，涵盖非半单情形，从而联系 Haantjes 几何与辛可积系统。"
         }
@@ -33,11 +33,11 @@
         "locator": "Section 7, Problem 46, p. 50, with Problem 45 and equations (49)–(51), pp. 48–49. Nijenhuis torsion: Definition 2.1, p. 5.",
         "path": "README.md",
         "prior_credit": "Problem 46 is posed by Bolsinov, Konyaev and Matveev. The paper records the positive semisimple case of Problem 45 from Tempesta and Tondo, reference [143], Propositions 37–38. Reference [43] provides a local generator result for gl-regular Haantjes operators, and reference [39] constructs non-semisimple cyclic Haantjes algebras with a common conservation law. The survey presents the general symplectic generator question with the independent chain as a research problem.",
-        "revision": "db31b5dc859813e8c585cbc11d4a95aff1b4c0d9",
-        "sha256": "831c4e0cd9d7c89ba00a3b57af3f3ea57182124388c5d5efbd0fd990a44bdec6"
+        "revision": "4203f7094c2336959354c3e0e3709cbbd1a63af0",
+        "sha256": "fc11f72fe5b25a9c23052d165f8bf45e248e9e21f93838987b7463ea88b45bb5"
       },
       "state": "preparing",
-      "target_digest": "06c58a2f4b2e8d4c9ad24b78805085f6e80680676f331aed801b6d4d8cae2fa6"
+      "target_digest": "9fdaea76b3b1f399da082d89bed457c5acd02c2eb2be9941376ab62cddc84a56"
     }
   }
 }
