@@ -24,6 +24,30 @@
           "value": "研究共同守恒律链的独立性是否保证 Haantjes 算子可以由与辛形式相容的 Nijenhuis 算子局部生成，涵盖非半单情形，从而联系 Haantjes 几何与辛可积系统。"
         }
       },
+      "review": {
+        "boundary_cases": "The target covers every positive half-dimension including one, where the power list is the identity and the chain has one member. The zero-dimensional case, if admitted by convention, has only the zero endomorphism and gives a trivial representation. The empty open domain is vacuous and constant polynomials are allowed.",
+        "correspondence": {
+          "conclusion": "On a relatively open dense set, each point has its own open neighborhood, smooth Nijenhuis generator compatible with the symplectic form, degree bound and smooth polynomial coefficients representing the given operator.",
+          "correspondence": "Darboux charts identify the form with the canonical pairwise alternating sum. Generic points are interpreted by open density, as supported by Definitions 2.2 and 2.3 and the transition between algebraically generic and almost every point in Section 7.",
+          "definitions": "Definition 2.1 specifies Nijenhuis torsion, equation (49) specifies Haantjes torsion, equation (50) specifies symplectic compatibility and equation (51) uses the dual operator on covectors.",
+          "hypotheses": "The target quantifies over a smooth, symplectically compatible Haantjes operator, generic independence of its first powers, and a smooth chain with independent differentials on the common open domain.",
+          "reviewer": "site-review-l4dp-AZsL3mv5KjzqvrnH47zChOWCdTGthwipAz2pks",
+          "scope": "This is the original separately numbered Problem 46 of Bolsinov, Konyaev and Matveev. It inherits Problem 45 and adds the independent chain. The target is the positive existence assertion whose proof or negation would settle the question.",
+          "source_statement": "Problem 46 in Section 7 of arXiv:2611.39065v1 asks for Problem 45 under the additional pointwise independent conservation-law chain of equation (51)."
+        },
+        "dependencies": "The formal target uses Mathlib definitions for the finite-dimensional coordinate space, matrices, smoothness, derivatives, closure and linear independence. The content argument uses Darboux local coordinates and tensoriality of the torsions.",
+        "domains": "The source is local on a real symplectic manifold. An arbitrary open Darboux domain encodes each chart, with smoothness and derivatives taken on the specified open set. The locally successful neighborhoods have open union and are dense when the chartwise conclusions hold.",
+        "evidence": {
+          "audit_sha256": "8c078495683ea9e316482a686d2be1a5b36ea7a72e34042077d4a730cb087a83",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d2e27fdc7daab2a226dd1b2d11e4b3ff9ad0322f1f1668a0b81655376df97baf"
+        },
+        "nonvacuity": "For every positive half-dimension, take a constant operator that is scalar on each Darboux pair with a distinct real scalar for each pair. The coordinate sum and its scalar-power weighted sums yield the chain, with independence certified by the Vandermonde matrix.",
+        "preparer": "site-publication-4203f7094c2336959354c3e0e3709cbbd1a63af0",
+        "reviewer": "site-review-l4dp-AZsL3mv5KjzqvrnH47zChOWCdTGthwipAz2pks",
+        "source_sha256": "fc11f72fe5b25a9c23052d165f8bf45e248e9e21f93838987b7463ea88b45bb5",
+        "target_digest": "9fdaea76b3b1f399da082d89bed457c5acd02c2eb2be9941376ab62cddc84a56"
+      },
       "source": {
         "authors": [
           "Alexey V. Bolsinov",
@@ -36,7 +60,7 @@
         "revision": "4203f7094c2336959354c3e0e3709cbbd1a63af0",
         "sha256": "fc11f72fe5b25a9c23052d165f8bf45e248e9e21f93838987b7463ea88b45bb5"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "9fdaea76b3b1f399da082d89bed457c5acd02c2eb2be9941376ab62cddc84a56"
     }
   }
