@@ -16,8 +16,9 @@ def wishpool_target_prop : Prop :=
     ∀ r : ℕ, ContDiffOn ℝ r g U
   let smoothField (U : Set Space) (A : Space → Mat) : Prop :=
     ∀ i j : Coord, smoothOn U (fun x => A x i j)
-  let aeOn (U : Set Space) (P : Space → Prop) : Prop :=
-    ((MeasureTheory.volume : MeasureTheory.Measure Space).restrict U) {p | ¬ P p} = 0
+  let genericOn (U : Set Space) (P : Space → Prop) : Prop :=
+    ∃ S : Set Space, IsOpen S ∧ S ⊆ U ∧ U ⊆ closure S ∧
+      ∀ p ∈ S, P p
   let dField (U : Set Space) (A : Space → Mat) (p u : Space) : Mat :=
     fun i j => fderivWithin ℝ (fun x => A x i j) U p u
   let nijenhuis (U : Set Space) (A : Space → Mat) (p u v : Space) : Space :=
@@ -34,7 +35,7 @@ def wishpool_target_prop : Prop :=
     (hK : smoothField U K)
     (hHaantjes : ∀ p ∈ U, ∀ u v : Space, haantjes U K p u v = 0)
     (hCompatible : ∀ p ∈ U, compatible (K p))
-    (hPowers : aeOn U (fun p =>
+    (hPowers : genericOn U (fun p =>
       LinearIndependent ℝ (fun i : Fin n => (K p) ^ i.val)))
     (f : Fin n → Space → ℝ)
     (hf : ∀ i : Fin n, smoothOn U (f i))
@@ -43,7 +44,7 @@ def wishpool_target_prop : Prop :=
     (hChain : ∀ p ∈ U, ∀ (i : Fin n) (v : Space),
       fderivWithin ℝ (f i) U p v =
         fderivWithin ℝ (f ⟨0, hn⟩) U p (matVec ((K p) ^ i.val) v)),
-    aeOn U (fun p =>
+    genericOn U (fun p =>
       ∃ V : Set Space, IsOpen V ∧ p ∈ V ∧ V ⊆ U ∧
         ∃ L : Space → Mat, smoothField V L ∧
           (∀ q ∈ V, compatible (L q)) ∧
